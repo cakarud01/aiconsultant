@@ -1,0 +1,14 @@
+{
+  "name": "arif-ai-consultant-tools",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "lint": "htmlhint \"../site/**/*.html\"",
+    "smoke": "node smoke-test.mjs",
+    "check": "npm run lint && npm run smoke"
+  },
+  "devDependencies": {
+    "htmlhint": "^1.1.4"
+  }
+}

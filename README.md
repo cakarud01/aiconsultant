@@ -1,0 +1,48 @@
+# Arif Rudiyanto | AI Business Consultant (landing page)
+
+Situs statis satu halaman, disajikan Nginx non-root di Docker.
+
+## Mulai cepat
+```bash
+cp .env.example .env
+docker compose up -d --build     # http://localhost:8080
+curl -fs http://localhost:8080/healthz
+```
+
+## Perintah
+| Tujuan | Perintah |
+|---|---|
+| Produksi lokal | `make up` / `make down` |
+| Dev (edit lalu refresh) | `make dev` → http://localhost:8081 |
+| Lint + smoke test | `make check` |
+| Codex di dalam Docker | `make codex` lalu jalankan `codex` |
+| Log | `make logs` |
+
+## Dokumen
+- `PRD.md`: kebutuhan produk
+- `AGENTS.md`: aturan untuk Codex
+- `CODEX_PROMPT.md`: prompt siap tempel
+- `docs/TASKS.md`: backlog per milestone
+- `docs/CONTENT.md`: inventaris konten dan input yang masih dibutuhkan
+
+## Konfigurasi sebelum publikasi
+- Ganti `https://example.com/` pada konstanta `SITE_URL` di `site/assets/js/main.js`, canonical/OG dan JSON-LD di `site/index.html`, serta `site/sitemap.xml` dan `site/robots.txt` setelah domain dipastikan.
+- Foto opsional: letakkan `arif-rudiyanto.jpeg` di `site/assets/`; bila belum ada, halaman menampilkan inisial AR.
+- Data studi kasus hanya ditampilkan jika `site/assets/data/cases.json` berisi data dengan `izin_publikasi: true`.
+- Konten bahasa Inggris disimpan di `site/assets/data/i18n.json` dan dipilih lewat tombol EN.
+
+## Verifikasi Docker
+```bash
+docker compose up -d --build
+curl -fs http://localhost:8080/healthz
+docker compose --profile check run --rm check
+```
+
+## Struktur
+```
+site/            isi situs
+nginx.conf       konfigurasi Nginx + header keamanan
+Dockerfile       image produksi (nginx-unprivileged)
+docker-compose.yml  profil: (default) web, dev, check, codex
+tools/           htmlhint, smoke test, Dockerfile Codex
+```

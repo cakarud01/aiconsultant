@@ -1,0 +1,58 @@
+services:
+  web:
+    build: .
+    image: arif-ai-consultant:local
+    container_name: arif-ai-consultant
+    user: "101:101"
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  # Pengembangan: edit file di ./site lalu refresh browser (http://localhost:8081)
+  dev:
+    profiles: ["dev"]
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  # Lint HTML + smoke test: docker compose --profile check run --rm check
+  check:
+    profiles: ["check"]
+    image: node:20-alpine
+    working_dir: /app/tools
+    volumes:
+      - .:/app
+    command: sh -c "npm install --no-audit --no-fund && npm run check"
+
+  # Codex CLI di dalam sandbox Docker: docker compose --profile codex run --rm codex
+  codex:
+    profiles: ["codex"]
+    build:
+      context: .
+      dockerfile: tools/codex.Dockerfile
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - .:/workspace
+      - codex-home:/home/node/.codex
+
+volumes:
+  codex-home:
