@@ -39,6 +39,15 @@ services:
       - .:/app
     command: sh -c "npm install --no-audit --no-fund && npm run check"
 
+  # PNG brand assets generated from SVG sources: docker compose --profile brand run --rm brand
+  brand:
+    profiles: ["brand"]
+    image: node:20-alpine
+    working_dir: /app/tools
+    volumes:
+      - .:/app
+    command: sh -c "apk add --no-cache fontconfig ttf-dejavu && npm install --no-audit --no-fund && npm run build:brand"
+
   # Codex CLI di dalam sandbox Docker: docker compose --profile codex run --rm codex
   codex:
     profiles: ["codex"]

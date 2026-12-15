@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="USAHAI">
+  <g transform="translate(18 0)">
+  <rect width="64" height="64" rx="15" fill="#0E2B27"/>
+  <path d="M17 17v19a13 13 0 0 0 26 0V25" fill="none" stroke="#7FE3D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m46 6 3.4 8.6L58 18l-8.6 3.4L46 30l-3.4-8.6L34 18l8.6-3.4z" fill="#F5B83D"/>
+  <g transform="translate(79 13)" fill="none" stroke="#14201C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 2v22a15 15 0 0 0 30 0V2"/>
+    <path d="M69 7c-4-4-8-5-14-5h-3C44 2 40 6 40 12s5 8 14 8h3c9 0 12 3 12 9s-4 9-12 9h-6c-5 0-9-1-12-4"/>
+    <path d="m77 37 14-35 14 35M82 25h18"/>
+    <path d="M116 2v35m25-35v35m-25-18h25"/>
+  </g>
+  <g transform="translate(228 13)" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m3 37 14-35 14 35M8 25h18"/>
+    <path d="M43 2h12M49 2v35M43 37h12"/>
+  </g>
+  </g>
+</svg>
