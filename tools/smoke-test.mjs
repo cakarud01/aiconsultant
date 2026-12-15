@@ -2,6 +2,7 @@
 import { readFileSync, existsSync, statSync } from "node:fs";
 
 const html = readFileSync(new URL("../site/index.html", import.meta.url), "utf8");
+const vercel = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8"));
 const errors = [];
 const must = (cond, msg) => { if (!cond) errors.push(msg); };
 
@@ -9,6 +10,9 @@ must(/<html[^>]+lang="id"/.test(html), "html lang=\"id\" wajib ada");
 must(/<title>[^<]{10,}<\/title>/.test(html), "title wajib ada");
 must(/<meta[^>]+name="description"/.test(html), "meta description wajib ada");
 must(/<meta[^>]+name="viewport"/.test(html), "meta viewport wajib ada");
+must(vercel.outputDirectory === "site", "Vercel harus menyajikan direktori site/");
+must(Array.isArray(vercel.headers) && vercel.headers.some((rule) => rule.source === "/(.*)"), "header keamanan Vercel harus berlaku untuk semua path");
+must(vercel.headers[0].headers.some((header) => header.key === "Content-Security-Policy"), "CSP harus dikonfigurasi di Vercel");
 
 for (const id of ["konten", "layanan", "proses", "simulasi", "pengalaman", "studi-kasus", "paket", "faq", "kontak"]) {
   must(new RegExp(`id="${id}"`).test(html), `seksi #${id} wajib ada`);
@@ -30,7 +34,7 @@ for (const h of new Set(hosts)) {
   must(allowed.some((a) => h === a || h.endsWith("." + a)), `host eksternal tidak diizinkan: ${h}`);
 }
 
-for (const f of ["../site/robots.txt", "../site/favicon.svg", "../site/404.html", "../site/sitemap.xml", "../site/assets/css/style.css", "../site/assets/js/main.js", "../site/assets/data/cases.json", "../site/assets/data/i18n.json"]) {
+for (const f of ["../vercel.json", "../site/robots.txt", "../site/favicon.svg", "../site/404.html", "../site/sitemap.xml", "../site/assets/css/style.css", "../site/assets/js/main.js", "../site/assets/data/cases.json", "../site/assets/data/i18n.json"]) {
   must(existsSync(new URL(f, import.meta.url)), `file wajib ada: ${f.replace("../", "")}`);
 }
 

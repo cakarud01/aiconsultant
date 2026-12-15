@@ -31,6 +31,14 @@ curl -fs http://localhost:8080/healthz
 - Data studi kasus hanya ditampilkan jika `site/assets/data/cases.json` berisi data dengan `izin_publikasi: true`.
 - Konten bahasa Inggris disimpan di `site/assets/data/i18n.json` dan dipilih lewat tombol EN.
 
+## Deploy ke Vercel
+- Impor repository ini sebagai proyek baru di Vercel.
+- Biarkan **Root Directory** di root repository. `vercel.json` mengatur `site/` sebagai **Output Directory**; jangan set `site/` sebagai Root Directory.
+- Pilih preset **Other** jika Vercel meminta framework. Tidak ada build command atau dependency install yang diperlukan untuk situs statis ini.
+- Header keamanan yang sebelumnya hanya diatur Nginx juga didefinisikan di `vercel.json`.
+- Setelah deploy, URL `/` menyajikan situs dan `/404.html` menjadi halaman 404. `/healthz` adalah pemeriksaan lokal Docker, bukan endpoint Vercel.
+- Ganti domain placeholder pada canonical, Open Graph, JSON-LD, sitemap, dan robots setelah domain Vercel atau domain khusus ditetapkan.
+
 ## Verifikasi Docker
 ```bash
 docker compose up -d --build
