@@ -1,6 +1,6 @@
-# Arif Rudiyanto | AI Business Consultant (landing page)
+# USAHAI | Usaha lebih hemat, digerakkan AI.
 
-Situs statis satu halaman, disajikan Nginx non-root di Docker.
+Situs statis satu halaman untuk USAHAI, didirikan oleh Arif Rudiyanto. Disajikan Nginx non-root di Docker.
 
 ## Mulai cepat
 ```bash
@@ -16,6 +16,7 @@ curl -fs http://localhost:8080/healthz
 | Dev (edit lalu refresh) | `make dev` → http://localhost:8081 |
 | Lint + smoke test | `make check` |
 | Codex di dalam Docker | `make codex` lalu jalankan `codex` |
+| Bangun logo dan ikon | `docker compose --profile brand run --rm brand` |
 | Log | `make logs` |
 
 ## Dokumen

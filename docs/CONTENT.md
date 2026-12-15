@@ -14,8 +14,9 @@
 ## Menunggu input pemilik (jangan ditebak)
 | Item | Status | Catatan |
 |---|---|---|
-| Domain final & nama brand jasa | ❓ | Dipakai untuk canonical, OG, JSON-LD, sitemap |
+| Domain final | ❓ | Dipakai untuk canonical, OG, JSON-LD, sitemap |
 | Foto profil | ❓ | Letakkan di `site/assets/arif-rudiyanto.jpeg` |
+| Pengecekan merek USAHAI di PDKI | ❓ | Nama dan identitas merek sudah ditetapkan; status ketersediaan hukum belum diperiksa |
 | Studi kasus berangka (baseline → hasil) | ❓ | Tampilkan hanya jika ada izin & data nyata |
 | Testimoni/logo klien | ❓ | Hanya dengan izin tertulis |
 | Model harga/paket | ❓ | Default: "Hubungi untuk penawaran" |

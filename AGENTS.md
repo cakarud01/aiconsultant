@@ -1,7 +1,7 @@
-# AGENTS.md: panduan untuk Codex
+# AGENTS.md: panduan Codex untuk USAHAI
 
 ## Konteks proyek
-Landing page portofolio **AI Business Consultant** (Arif Rudiyanto), satu halaman, bahasa Indonesia, situs statis di Nginx dalam Docker. Sumber kebenaran: `PRD.md`. Daftar tugas: `docs/TASKS.md`. Inventaris konten: `docs/CONTENT.md`.
+Landing page **USAHAI** (dibaca "Usaha AI"), konsultasi optimasi bisnis yang didirikan oleh Arif Rudiyanto. Situs satu halaman berbahasa Indonesia, statis di Nginx dalam Docker. Sumber kebenaran: `PRD.md`. Daftar tugas: `docs/TASKS.md`. Inventaris konten: `docs/CONTENT.md`.
 
 ## Struktur
 - `site/`: seluruh isi situs (HTML/CSS/JS vanilla). `site/index.html` adalah baseline yang sudah berjalan.

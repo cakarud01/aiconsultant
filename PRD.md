@@ -1,9 +1,9 @@
-# PRD: Portofolio "AI Business Consultant" (Arif Rudiyanto)
+# PRD: USAHAI — Usaha lebih hemat, digerakkan AI
 
 Versi 1.0 · Desember 2026 · Status: siap implementasi
 
 ## 1. Ringkasan
-Landing page satu halaman untuk memposisikan Arif Rudiyanto sebagai **AI Business Consultant** yang membantu bisnis menekan biaya operasional **minimal 10%** lewat audit proses, otomasi, AI, dan ERP (Odoo). Gaya dan struktur mengacu ke https://arudiyanto.vercel.app/ (satu halaman, anchor navigation, bahasa Indonesia). Situs berjalan sepenuhnya di Docker.
+Landing page satu halaman untuk **USAHAI**, konsultan optimasi bisnis berbasis AI, otomasi, dan ERP (Odoo), didirikan oleh Arif Rudiyanto. Tagline: **Usaha lebih hemat, digerakkan AI.** Target penghematan operasional minimal 10% dinilai dari baseline yang disepakati setelah audit. Gaya dan struktur mengacu ke https://arudiyanto.vercel.app/ (satu halaman, anchor navigation, bahasa Indonesia). Situs berjalan sepenuhnya di Docker.
 
 ## 2. Latar belakang dan masalah
 - Situs saat ini memposisikan Arif sebagai Product/ERP/AI profesional (cocok untuk rekrutmen), belum untuk menjual jasa konsultasi ke pemilik bisnis.
@@ -29,7 +29,7 @@ Landing page satu halaman untuk memposisikan Arif Rudiyanto sebagai **AI Busines
 | Founder startup/SaaS | Efisiensi tim, otomasi AI yang realistis |
 
 ## 5. Value proposition
-"Pangkas biaya operasional minimal 10% dengan AI dan sistem yang tepat." Target diukur dari **baseline yang disepakati di awal**, bukan asumsi.
+"USAHAI — Usaha lebih hemat, digerakkan AI." Target penghematan operasional minimal 10% diukur dari **baseline yang disepakati setelah audit**, bukan asumsi.
 
 **Aturan klaim (wajib):** angka 10% selalu dibingkai sebagai *target/komitmen proses*, bukan hasil historis, kecuali ada bukti tertulis (studi kasus dengan data). Dilarang mengarang testimoni, logo klien, atau angka hasil.
 
