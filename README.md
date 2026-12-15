@@ -22,6 +22,7 @@ curl -fs http://localhost:8080/healthz
 ## Dokumen
 - `PRD.md`: kebutuhan produk
 - `AGENTS.md`: aturan untuk Codex
+- `docs/BRAND.md`: panduan nama, logo, warna, dan pemakaian merek
 - `CODEX_PROMPT.md`: prompt siap tempel
 - `docs/TASKS.md`: backlog per milestone
 - `docs/CONTENT.md`: inventaris konten dan input yang masih dibutuhkan
@@ -50,6 +51,7 @@ docker compose --profile check run --rm check
 ## Struktur
 ```
 site/            isi situs
+site/assets/brand/ logo dan ikon USAHAI (SVG sumber, PNG dihasilkan Docker)
 nginx.conf       konfigurasi Nginx + header keamanan
 Dockerfile       image produksi (nginx-unprivileged)
 docker-compose.yml  profil: (default) web, dev, check, codex

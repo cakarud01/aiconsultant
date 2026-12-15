@@ -2,6 +2,15 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 
 const brandDir = new URL("../site/assets/brand/", import.meta.url);
+const mark = readFileSync(new URL("usahai-mark.svg", brandDir), "utf8");
+
+for (const size of [16, 64]) {
+  const png = new Resvg(mark, { fitTo: { mode: "width", value: size } }).render().asPng();
+  if (png.readUInt32BE(16) !== size || png.readUInt32BE(20) !== size) {
+    throw new Error(`Logo preview expected ${size}×${size}`);
+  }
+  console.log(`usahai-mark.svg preview: ${size}×${size}`);
+}
 
 function render(sourceName, targetName, width, height = width) {
   const source = readFileSync(new URL(sourceName, brandDir), "utf8");

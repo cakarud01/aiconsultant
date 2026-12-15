@@ -1,8 +1,8 @@
 services:
   web:
     build: .
-    image: arif-ai-consultant:local
-    container_name: arif-ai-consultant
+    image: usahai:local
+    container_name: usahai-web
     user: "101:101"
     ports:
       - "${PORT:-8080}:8080"

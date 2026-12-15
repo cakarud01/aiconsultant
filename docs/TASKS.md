@@ -32,3 +32,9 @@ Centang setelah selesai dan lulus `docker compose --profile check run --rm check
 ## Backlog opsional
 - [ ] Analitik privasi-friendly (nonaktif default)
 - [ ] Pesan WhatsApp prefilled dari hasil simulasi
+
+## Rebrand USAHAI
+- [x] Identitas visual path-only, varian logo, favicon, dan PNG terbangun otomatis
+- [x] Situs, metadata, manifest, halaman 404, serta atribusi pendiri memakai USAHAI
+- [x] Docker, MIME manifest, dan smoke test disesuaikan
+- DoD: logo diperiksa pada 16/32/64/512 px; build brand dan pemeriksaan Docker lulus
